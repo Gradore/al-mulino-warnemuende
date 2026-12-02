@@ -1,4 +1,26 @@
 (() => {
+  const viewer = document.querySelector('#photo-dialog');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const original = document.createElement('a');
+    original.textContent = 'Bild in voller Größe öffnen';
+    original.target = '_blank';
+    original.rel = 'noopener';
+    viewer.append(original);
+    document.querySelectorAll('a[data-photo]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const img = viewer.querySelector('img');
+        img.src = link.href;
+        img.alt = link.querySelector('img')?.alt || link.dataset.photo;
+        original.href = link.href;
+        viewer.querySelector('p').textContent = link.dataset.photo;
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('button').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  }
   const toggle = document.querySelector('.nav-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
   const closeNav = () => {
@@ -44,6 +66,7 @@
       history.replaceState(null, '', link.getAttribute('href'));
     });
   }
+  sections.forEach(section => section.querySelectorAll('.dish').forEach((dish, index) => dish.style.setProperty('--row', index)));
   const initial = location.hash.startsWith('#menu-') ? location.hash.slice(6) : 'pizza';
   if (links.length && sections.length) chooseCategory(initial, false);
   window.addEventListener('hashchange', () => {
@@ -57,6 +80,6 @@
         observer.unobserve(entry.target);
       }
     }, {threshold: 0.12});
-    document.querySelectorAll('.intro-copy,.food-story-copy,.menu-intro,.gelato-copy,.visit-heading').forEach(element => observer.observe(element));
+    document.querySelectorAll('.intro-copy,.food-story-copy,.menu-intro,.gelato-copy,.visit-heading,.ice-spread figure,.album figure').forEach(element => observer.observe(element));
   }
 })();
