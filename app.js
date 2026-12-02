@@ -4,12 +4,14 @@
   const closeNav = () => {
     if (!toggle || !mobileNav) return;
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.querySelector('.sr-only').textContent = 'Menü öffnen';
     mobileNav.hidden = true;
   };
   if (toggle && mobileNav) {
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));
+      toggle.querySelector('.sr-only').textContent = open ? 'Menü öffnen' : 'Menü schließen';
       mobileNav.hidden = open;
     });
     mobileNav.addEventListener('click', event => { if (event.target.closest('a')) closeNav(); });
