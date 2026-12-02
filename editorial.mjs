@@ -1,3 +1,4 @@
+import { millMark } from './mill.mjs';
 export function photo(name, alt, extra = '') {
   const widths = {tavola:1800,terrazza:1162,sala:1163,pasta:1250,barista:872,coppa:1163,cioccolato:872,waffel:1163};
   const sizes = name === 'tavola' ? '(max-width:760px) 94vw, 57vw' : '(max-width:760px) 85vw, 45vw';
@@ -5,7 +6,7 @@ export function photo(name, alt, extra = '') {
   return `<img src="assets/photos/${name}.webp" ${responsive} alt="${alt}" decoding="async" ${extra}>`;
 }
 
-export const cover = `<div class="cover-photo">${photo('tavola','Gastraum des Ristorante al Mulino in Warnemünde','width="1800" height="1200" fetchpriority="high"')}<a href="#galerie">Ins Ristorante schauen <span aria-hidden="true">↘</span></a></div>`;
+export const cover = `<div class="cover-photo">${photo('tavola','Gastraum des Ristorante al Mulino in Warnemünde','width="1800" height="1200" fetchpriority="high"')}${millMark}<a href="#galerie">Ins Ristorante schauen <span aria-hidden="true">↘</span></a></div>`;
 
 const scenes = [
   ['terrazza','Die Terrasse','Tische vor dem Ristorante unter der Markise'],
@@ -14,7 +15,7 @@ const scenes = [
   ['sala','Im Ristorante','Ein Blick ins Ristorante al Mulino'],
   ['barista','An der Bar','Milch wird für Latte Art in einen Kaffee gegossen']
 ];
-const tile = ([name,label,alt]) => `<figure><a class="photo-link" href="assets/photos/${name}.webp" data-photo="${label}" aria-label="${label} – Foto vergrößern">${photo(name,alt,'loading="lazy"')}<span aria-hidden="true">⤢</span></a><figcaption>${label}</figcaption></figure>`;
+const tile = ([name,label,alt]) => `<figure class="frame-${name}"><a class="photo-link" href="assets/photos/${name}.webp" data-photo="${label}" aria-label="${label} – Foto vergrößern">${photo(name,alt,'loading="lazy"')}<span aria-hidden="true">⤢</span></a><figcaption>${label}</figcaption></figure>`;
 
 export const gallery = `<section class="album section-pad" id="galerie"><header><span class="kicker">Galleria</span><h2>Bei uns <em>am Tisch.</em></h2></header><div class="album-grid">${scenes.map(tile).join('')}</div></section>
 <dialog id="photo-dialog" aria-label="Foto in Großansicht"><button type="button" aria-label="Großansicht schließen">×</button><img alt=""><p></p></dialog>`;

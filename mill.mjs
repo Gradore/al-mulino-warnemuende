@@ -1,0 +1,5 @@
+// Coordinates follow the red linework in the original 400 × 400 restaurant logo.
+const tower = `<path d="M142 289h119M157 289v-27l-12-13m100 40v-27l12-13M160 238l40-76 41 76m-58 0 17-76 20 76M155 262h91M157 268h88M143 238h116v11H143zM157 249v13m12-13v13m17-13v13m20-13v13m17-13v13m20-13v13M152 239v9m12-9v9m12-9v9m12-9v9m12-9v9m12-9v9m12-9v9m12-9v9m12-9v9"/><path fill="currentColor" stroke="none" d="M195 289v-16h12v16zm-30-8v-8h8v8zm63 0v-8h8v8zm-29-61v-7h4v7zm0-17v-7h4v7z"/><path d="M198 290q14 11-22 16-21 2-17 15m55-31q12 8 7 15t11 18"/>`;
+const blade = `<path d="M0 -7v-68h12v56H0m0-47h12m-12 10h12m-12 10h12m-12 10h12m-12 9h12" />`;
+export const millMark = `<button class="mill-mark" type="button" aria-label="Mühlenflügel anhalten" aria-pressed="false" title="Mühlenflügel anhalten"><svg viewBox="117 78 167 250" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true">${tower}<g transform="translate(201 163)"><g class="mill-sails">${[45,135,225,315].map(a=>`<g transform="rotate(${a})">${blade}</g>`).join('')}<circle r="5" fill="#f3e7cb"/></g></g></svg></button>`;
+

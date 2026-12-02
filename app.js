@@ -41,14 +41,56 @@
     window.addEventListener('resize', () => { if (window.innerWidth > 760) closeNav(); });
   }
 
+  const seal = document.querySelector('.mill-mark');
+  if (seal) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => { seal.disabled = motion.matches; };
+    syncMotion();
+    motion.addEventListener('change', syncMotion);
+    seal.addEventListener('click', () => {
+      const paused = seal.getAttribute('aria-pressed') !== 'true';
+      seal.setAttribute('aria-pressed', String(paused));
+      seal.title = paused ? 'Mühlenflügel drehen' : 'Mühlenflügel anhalten';
+      seal.setAttribute('aria-label', seal.title);
+    });
+  }
+
   const links = [...document.querySelectorAll('.menu-nav [data-category]')];
   const sections = [...document.querySelectorAll('[data-menu-category]')];
+  const pages = document.querySelector('#menu-pages');
+  const controls = document.querySelector('.book-controls');
+  let active = -1;
+  let leaf;
   const chooseCategory = (category, animate = true) => {
     if (category !== 'all' && !sections.some(section => section.dataset.menuCategory === category)) category = 'all';
+    const next = sections.findIndex(section => section.dataset.menuCategory === category);
+    leaf?.remove();
+    if (animate && active >= 0 && next >= 0 && active !== next && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const outgoing = sections[active];
+      const paper = outgoing.cloneNode(true);
+      paper.removeAttribute('id');
+      paper.removeAttribute('aria-labelledby');
+      paper.removeAttribute('data-menu-category');
+      paper.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      paper.className = 'turn-leaf ' + (next > active ? 'forward' : 'backward');
+      paper.setAttribute('aria-hidden', 'true');
+      paper.inert = true;
+      paper.style.left = outgoing.offsetLeft + 'px';
+      paper.style.top = outgoing.offsetTop + 'px';
+      paper.style.width = outgoing.offsetWidth + 'px';
+      pages.append(paper);
+      leaf = paper;
+      paper.addEventListener('animationend', event => { if (event.target === paper) paper.remove(); });
+    }
+    active = next;
+    controls.hidden = false;
+    controls.querySelector('span').textContent = next < 0 ? 'Gesamte Karte' : (next + 1) + ' / ' + sections.length + ' · ' + sections[next].querySelector('h3').textContent;
+    controls.querySelector('[data-step="-1"]').disabled = next <= 0;
+    controls.querySelector('[data-step="1"]').disabled = next === sections.length - 1;
     for (const section of sections) {
       section.hidden = category !== 'all' && section.dataset.menuCategory !== category;
       section.classList.remove('is-turning');
-      if (!section.hidden && animate) {
+      if (!section.hidden && animate && category !== 'all') {
         // Restart the page-turn animation when the same category is chosen again.
         void section.offsetWidth;
         section.classList.add('is-turning');
@@ -59,6 +101,28 @@
       else link.removeAttribute('aria-current');
     }
   };
+  function stepPage(step) {
+    const target = sections[active + step];
+    if (!target) return;
+    chooseCategory(target.dataset.menuCategory);
+    history.replaceState(null, '', '#' + target.id);
+  }
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button[data-step]');
+    if (button) stepPage(Number(button.dataset.step));
+  });
+  let start;
+  pages.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? [event.touches[0].clientX, event.touches[0].clientY] : null;
+  }, {passive:true});
+  pages.addEventListener('touchcancel', () => { start = null; });
+  pages.addEventListener('touchend', event => {
+    if (!start || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - start[0];
+    const dy = event.changedTouches[0].clientY - start[1];
+    start = null;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > 2 * Math.abs(dy)) stepPage(dx < 0 ? 1 : -1);
+  }, {passive:true});
   for (const link of links) {
     link.addEventListener('click', event => {
       event.preventDefault();
