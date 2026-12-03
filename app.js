@@ -44,15 +44,22 @@
   const seal = document.querySelector('.mill-mark');
   if (seal) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => { seal.disabled = motion.matches; };
+    const syncMotion = () => { seal.disabled = motion.matches; seal.classList.toggle('is-ready', !motion.matches); };
     syncMotion();
     motion.addEventListener('change', syncMotion);
     seal.addEventListener('click', () => {
       const paused = seal.getAttribute('aria-pressed') !== 'true';
       seal.setAttribute('aria-pressed', String(paused));
       seal.title = paused ? 'Mühlenflügel drehen' : 'Mühlenflügel anhalten';
-      seal.setAttribute('aria-label', seal.title);
+      seal.querySelector('.mill-motion-icon').textContent = paused ? '▶' : 'Ⅱ';
     });
+    let visible = true;
+    const syncVisibility = () => seal.classList.toggle('is-offscreen', !visible || document.hidden);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncVisibility(); });
+      observer.observe(seal);
+    }
+    document.addEventListener('visibilitychange', syncVisibility);
   }
 
   const links = [...document.querySelectorAll('.menu-nav [data-category]')];
