@@ -37,3 +37,25 @@ figcaption{font:italic 1.03rem var(--serif);margin-top:.45rem}.ice-menu{grid-col
 @media(max-width:850px){.hero-content{padding:3rem 5vw}.hero h1{font-size:clamp(4.3rem,11vw,7rem)}.ice-menu{align-items:flex-start;flex-direction:column;gap:1rem}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;height:auto;max-height:none;min-height:0}.hero-content{grid-row:1;padding:2.5rem 6% 2rem}.hero h1 em{display:inline}.hero-kicker{margin-bottom:1rem}.hero p{margin:1rem 0 0}.hero-ctas{margin:1.25rem 0 0;max-width:none;gap:.5rem}.hero-ctas .button{width:auto;min-height:46px;font-size:.62rem;padding:.7rem .8rem}.cover-photo{grid-column:1;grid-row:2;min-height:0;height:clamp(265px,65vw,430px);margin-left:6%;border-radius:25% 0 0 0 / 35% 0 0 0}.gelateria{grid-template-columns:1fr;gap:2rem}.ice-spread{gap:.75rem}.ice-menu{grid-column:1}.album-grid{grid-template-columns:1fr 1fr;gap:1rem}.album-grid figure,.album-grid figure:nth-child(-n+2){grid-column:auto}.album-grid figure:first-child{grid-column:1/-1}.album-grid .photo-link{aspect-ratio:1}.album-grid figure:first-child .photo-link{aspect-ratio:1.6}.menu-nav{scrollbar-width:thin}}
 
+/* Preserve the real photographs' proportions and their important subjects. */
+.cover-photo img{object-position:58% 58%;filter:brightness(1.055) contrast(1.02)}
+.intro .intro-image-main{aspect-ratio:1250/1155;background:#000}.intro .intro-image-main img{object-fit:contain;filter:contrast(1.035) saturate(1.04)}
+.ice-spread{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-items:start;gap:clamp(.8rem,1.8vw,1.5rem)}
+.ice-spread figure:first-child{grid-row:auto;align-self:start}
+.ice-spread figure.frame-coppa a,.ice-spread figure.frame-cioccolato a{aspect-ratio:3/4;border-radius:48% 48% 3px 3px / 17% 17% 0 0}
+.frame-cioccolato img{object-position:center 53%}.frame-coppa img{object-position:center}
+.ice-spread figure.frame-waffel a,.ice-spread figure.frame-vetrina a{aspect-ratio:1; border-radius:3px}
+.frame-waffel img{object-position:50% 34%}.frame-vetrina img{object-position:center}
+.ice-spread img{filter:brightness(1.035) contrast(1.025)}
+.album-grid figure.frame-terrazza{grid-column:span 2}.album-grid figure.frame-pasta{grid-column:span 4}
+.album-grid .frame-terrazza a{aspect-ratio:3/4}.album-grid .frame-pasta a{aspect-ratio:3/2}
+.album-grid figure.frame-pizzaiolo a,.album-grid figure.frame-sala a,.album-grid figure.frame-caffe a{aspect-ratio:3/4}
+.album-grid .frame-pizzaiolo img{object-position:center 50%}.album-grid .frame-caffe img{object-position:48% center}
+.album-grid img{filter:brightness(1.045) contrast(1.025)}
+@media(max-width:760px){
+  .cover-photo img{object-position:52% 58%}
+  .intro-images{margin-left:1rem}.round-stamp{bottom:1.4rem;left:-1.6rem}
+  .album-grid figure.frame-terrazza,.album-grid figure.frame-pasta,.album-grid figure.frame-caffe{grid-column:1/-1}
+  .album-grid figure.frame-terrazza .photo-link{aspect-ratio:4/5}.album-grid figure.frame-pasta .photo-link,.album-grid figure.frame-caffe .photo-link{aspect-ratio:3/2}
+}
+
