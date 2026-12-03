@@ -1,4 +1,29 @@
 (() => {
+  // Keep the decorative rotor independent of the gallery and menu scripts.
+  const seal = document.querySelector('.mill-mark');
+  if (!seal) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const setPaused = paused => {
+    seal.setAttribute('aria-pressed', String(paused));
+    seal.title = paused ? 'Mühlenflügel drehen' : 'Mühlenflügel anhalten';
+  };
+  const syncMotion = () => { seal.classList.remove('motion-opt-in'); setPaused(motion.matches); };
+  syncMotion();
+  seal.disabled = false;
+  if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+  else if (motion.addListener) motion.addListener(syncMotion);
+  seal.addEventListener('click', () => {
+    const paused = seal.getAttribute('aria-pressed') !== 'true';
+    seal.classList.toggle('motion-opt-in', !paused);
+    setPaused(paused);
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => seal.classList.toggle('is-offscreen', !entry.isIntersecting));
+    observer.observe(seal);
+  }
+})();
+
+(() => {
   const viewer = document.querySelector('#photo-dialog');
   if (viewer && typeof viewer.showModal === 'function') {
     const original = document.createElement('a');
@@ -39,27 +64,6 @@
     mobileNav.addEventListener('click', event => { if (event.target.closest('a')) closeNav(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && !mobileNav.hidden) { closeNav(); toggle.focus(); } });
     window.addEventListener('resize', () => { if (window.innerWidth > 760) closeNav(); });
-  }
-
-  const seal = document.querySelector('.mill-mark');
-  if (seal) {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => { seal.disabled = motion.matches; seal.classList.toggle('is-ready', !motion.matches); };
-    syncMotion();
-    motion.addEventListener('change', syncMotion);
-    seal.addEventListener('click', () => {
-      const paused = seal.getAttribute('aria-pressed') !== 'true';
-      seal.setAttribute('aria-pressed', String(paused));
-      seal.title = paused ? 'Mühlenflügel drehen' : 'Mühlenflügel anhalten';
-      seal.querySelector('.mill-motion-icon').textContent = paused ? '▶' : 'Ⅱ';
-    });
-    let visible = true;
-    const syncVisibility = () => seal.classList.toggle('is-offscreen', !visible || document.hidden);
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncVisibility(); });
-      observer.observe(seal);
-    }
-    document.addEventListener('visibilitychange', syncVisibility);
   }
 
   const links = [...document.querySelectorAll('.menu-nav [data-category]')];
