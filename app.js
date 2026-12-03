@@ -1,22 +1,7 @@
 (() => {
-  // Keep the decorative rotor independent of the gallery and menu scripts.
+  // CSS starts and pauses the rotor even without JavaScript (including offline copies).
   const seal = document.querySelector('.mill-mark');
   if (!seal) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const setPaused = paused => {
-    seal.setAttribute('aria-pressed', String(paused));
-    seal.title = paused ? 'Mühlenflügel drehen' : 'Mühlenflügel anhalten';
-  };
-  const syncMotion = () => { seal.classList.remove('motion-opt-in'); setPaused(motion.matches); };
-  syncMotion();
-  seal.disabled = false;
-  if (motion.addEventListener) motion.addEventListener('change', syncMotion);
-  else if (motion.addListener) motion.addListener(syncMotion);
-  seal.addEventListener('click', () => {
-    const paused = seal.getAttribute('aria-pressed') !== 'true';
-    seal.classList.toggle('motion-opt-in', !paused);
-    setPaused(paused);
-  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => seal.classList.toggle('is-offscreen', !entry.isIntersecting));
     observer.observe(seal);
